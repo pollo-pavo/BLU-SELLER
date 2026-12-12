@@ -1,16 +1,23 @@
 .layout-admin {
   display: flex;
   min-height: 100vh;
-  background: #eeeeee;
+  background: #eef2f8;
 }
 
 .layout-admin-barra {
   width: 220px;
   background: #0b1f3a;
-  border-right: 1px solid #cccccc;
   display: flex;
   flex-direction: column;
   padding: 16px;
+
+  /* Menú fijo mientras se desplaza el contenido */
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  align-self: flex-start;
+  overflow-y: auto;
+  box-sizing: border-box;
 }
 
 .layout-admin-logo {
@@ -68,4 +75,283 @@
 
 .layout-admin-salir:hover {
   background: #16335c;
+}
+
+/* ===== Botones del panel admin ===== */
+.layout-admin .layout-admin-contenido button,
+.layout-admin .layout-admin-contenido a[class*="-boton"] {
+  display: inline-block;
+  padding: 8px 16px;
+  border: 1px solid #16335c;
+  border-radius: 8px;
+  background: #16335c;
+  color: #ffffff;
+  font-family: var(--heading);
+  font-size: 14px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.15s, transform 0.15s;
+}
+
+.layout-admin .layout-admin-contenido button:hover,
+.layout-admin .layout-admin-contenido a[class*="-boton"]:hover {
+  background: #0b1f3a;
+  transform: translateY(-1px);
+}
+
+/* Botones secundarios (CRÍTICOS, REPORTES) */
+.layout-admin .layout-admin-contenido a.claro {
+  background: transparent;
+  color: #16335c;
+}
+.layout-admin .layout-admin-contenido a.claro:hover {
+  background: #e3ebf7;
+}
+
+/* Botones dentro de tablas: más pequeños */
+.layout-admin .layout-admin-contenido td button,
+.layout-admin .layout-admin-contenido td a[class*="-boton"] {
+  padding: 4px 10px;
+  font-size: 12px;
+}
+
+/* Eliminar */
+.layout-admin .layout-admin-contenido button.btn-peligro {
+  background: transparent;
+  border-color: #dc3545;
+  color: #dc3545;
+}
+.layout-admin .layout-admin-contenido button.btn-peligro:hover {
+  background: #dc3545;
+  color: #ffffff;
+}
+
+/* ===== Botones de acción en tablas: Ver, Editar, Historial, Ver boleta ===== */
+.layout-admin .layout-admin-contenido td a {
+  display: inline-block;
+  margin: 2px 4px 2px 0;
+  padding: 4px 12px;
+  border: 1px solid #6b7a90;
+  border-radius: 999px;
+  background: transparent;
+  color: #3d4b5f;
+  font-family: var(--heading);
+  font-size: 12px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: background 0.15s, color 0.15s;
+}
+
+.layout-admin .layout-admin-contenido td a:hover {
+  background: #6b7a90;
+  color: #ffffff;
+}
+
+/* Editar */
+.layout-admin .layout-admin-contenido td a[href$="/editar"] {
+  border-color: #16335c;
+  color: #16335c;
+}
+.layout-admin .layout-admin-contenido td a[href$="/editar"]:hover {
+  background: #16335c;
+  color: #ffffff;
+}
+
+/* Historial */
+.layout-admin .layout-admin-contenido td a[href$="/historial"] {
+  border-color: #198754;
+  color: #198754;
+}
+.layout-admin .layout-admin-contenido td a[href$="/historial"]:hover {
+  background: #198754;
+  color: #ffffff;
+}
+
+/* ===== Tablas del panel admin ===== */
+.layout-admin .layout-admin-contenido table[class$="-tabla"] {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  background: #ffffff;
+  border: 1px solid #dde3ec;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(11, 31, 58, 0.08);
+  font-size: 14px;
+}
+
+/* Cabecera */
+.layout-admin .layout-admin-contenido table[class$="-tabla"] th {
+  background: #0b1f3a;
+  color: #ffffff;
+  padding: 12px 14px;
+  border: none;
+  text-align: left;
+  font-family: var(--heading);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* Celdas */
+.layout-admin .layout-admin-contenido table[class$="-tabla"] td {
+  padding: 11px 14px;
+  border: none;
+  border-bottom: 1px solid #eef1f6;
+  color: #2b3445;
+  vertical-align: middle;
+}
+
+/* Sin línea en la última fila */
+.layout-admin .layout-admin-contenido table[class$="-tabla"] tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* Filas alternas y efecto al pasar el mouse */
+.layout-admin .layout-admin-contenido table[class$="-tabla"] tbody tr:nth-child(even) {
+  background: #f7f9fc;
+}
+.layout-admin .layout-admin-contenido table[class$="-tabla"] tbody tr:hover {
+  background: #e8f0fc;
+}
+
+/* En pantallas chicas, la tabla se desplaza hacia el lado */
+@media (max-width: 768px) {
+  .layout-admin .layout-admin-contenido table[class$="-tabla"] {
+    display: block;
+    overflow-x: auto;
+  }
+}
+
+/* ===== Cuadros / tarjetas del panel admin ===== */
+.layout-admin .layout-admin-contenido [class$="-caja"],
+.layout-admin .layout-admin-contenido [class$="-bloque"],
+.layout-admin .layout-admin-contenido .producto-detalle-admin dl,
+.layout-admin .layout-admin-contenido .usuario-detalle dl {
+  background: #ffffff;
+  border: 1px solid #dde3ec;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(11, 31, 58, 0.08);
+}
+
+/* Encabezado dentro de los formularios ("Registro de categoría", etc.) */
+.layout-admin .layout-admin-contenido [class$="-caja"] [class$="-encabezado"] {
+  background: #e3ebf7;
+  color: #0b1f3a;
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-family: var(--heading);
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* Etiquetas de los formularios */
+.layout-admin .layout-admin-contenido [class$="-caja"] label {
+  margin-top: 10px;
+  color: #3d4b5f;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+/* Campos de los formularios */
+.layout-admin .layout-admin-contenido [class$="-caja"] input,
+.layout-admin .layout-admin-contenido [class$="-caja"] select,
+.layout-admin .layout-admin-contenido [class$="-caja"] textarea {
+  padding: 9px 12px;
+  border: 1px solid #c5cfdd;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #1f2937;
+}
+.layout-admin .layout-admin-contenido [class$="-caja"] input:focus,
+.layout-admin .layout-admin-contenido [class$="-caja"] select:focus,
+.layout-admin .layout-admin-contenido [class$="-caja"] textarea:focus {
+  outline: none;
+  border-color: #6ea8ff;
+  box-shadow: 0 0 0 3px rgba(110, 168, 255, 0.25);
+}
+
+/* Datos de detalle (producto y usuario) */
+.layout-admin .layout-admin-contenido .producto-detalle-admin dt,
+.layout-admin .layout-admin-contenido .usuario-detalle dt {
+  color: #16335c;
+}
+.layout-admin .layout-admin-contenido .producto-detalle-admin dd,
+.layout-admin .layout-admin-contenido .usuario-detalle dd {
+  margin: 0;
+}
+
+/* Tarjetas de números del dashboard */
+.layout-admin .layout-admin-contenido .panel-admin-tarjetas .tarjeta {
+  background: #ffffff;
+  border: 1px solid #dde3ec;
+  border-left: 4px solid #6ea8ff;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(11, 31, 58, 0.08);
+}
+.layout-admin .layout-admin-contenido .panel-admin-tarjetas strong {
+  color: #0b1f3a;
+}
+
+.layout-admin-contenido {
+  flex: 1;
+  min-width: 0;
+  padding: 24px;
+}
+
+/* ===== Móvil ===== */
+@media (max-width: 768px) {
+  .layout-admin {
+    flex-direction: column;
+  }
+
+  /* El menú lateral pasa a ser una barra superior */
+  .layout-admin-barra {
+    width: 100%;
+    box-sizing: border-box;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 12px;
+  }
+  .layout-admin-logo {
+    margin: 0;
+    padding: 0;
+    border-bottom: none;
+  }
+  .layout-admin-menu {
+    order: 3;
+    flex: 1 1 100%;
+    flex-direction: row;
+    overflow-x: auto;
+  }
+  .layout-admin-link {
+    white-space: nowrap;
+  }
+  .layout-admin-inferior {
+    margin: 0 0 0 auto;
+    padding: 0;
+    border-top: none;
+  }
+  .layout-admin-salir {
+    width: auto;
+  }
+
+  .layout-admin-contenido {
+    padding: 12px;
+  }
+
+  /* Detalles y boleta en una sola columna */
+  .layout-admin .layout-admin-contenido .producto-detalle-admin dl,
+  .layout-admin .layout-admin-contenido .usuario-detalle dl,
+  .layout-admin .layout-admin-contenido .boleta-admin-datos {
+    grid-template-columns: 1fr;
+  }
 }

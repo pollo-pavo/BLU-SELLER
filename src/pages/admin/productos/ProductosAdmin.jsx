@@ -64,7 +64,7 @@ function ProductosAdmin() {
                 {esAdmin && (
                   <>
                     {' '}<Link to={`/admin/productos/${p.id}/editar`}>Editar</Link>
-                    {' '}<button type="button" onClick={() => eliminar(p)}>Eliminar</button>
+                    {' '}<button type="button" className="btn-peligro" onClick={() => eliminar(p)}>Eliminar</button>
                   </>
                 )}
               </td>

@@ -1,5 +1,8 @@
 .navbar-personalizada {
-  background-color: #0b1f3a; 
+  background-color: #0b1f3a;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
 }
 
 .navbar-personalizada .nav-link {
@@ -19,4 +22,12 @@
 }
 .navbar-personalizada .dropdown-item:hover {
   background-color: #333;
+}
+
+.navbar-personalizada .nav-link {
+  color: white;
+  font-family: var(--heading);
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
 }

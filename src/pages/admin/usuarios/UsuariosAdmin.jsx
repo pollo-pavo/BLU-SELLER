@@ -53,7 +53,7 @@ function UsuariosAdmin() {
                 <Link to={`/admin/usuarios/${u.id}/editar`}>Editar</Link>{' '}
                 <Link to={`/admin/usuarios/${u.id}/historial`}>Historial</Link>
                 {u.id !== yo?.id && (
-                  <>{' '}<button type="button" onClick={() => eliminar(u)}>Eliminar</button></>
+                  <>{' '}<button type="button" className="btn-peligro" onClick={() => eliminar(u)}>Eliminar</button></>
                 )}
               </td>
             </tr>

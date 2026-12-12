@@ -17,7 +17,7 @@ function HeaderGeneral({ carrito = true }) {
   };
 
   return (
-    <div className="header-general">
+    <header className="header-general">
       <div className="header-marca">
         <h1>BLU-SELLER</h1>
       </div>
@@ -35,7 +35,7 @@ function HeaderGeneral({ carrito = true }) {
       )}
 
       {carrito && <Link to="/carrito" className="header-carrito">Carrito ({cantidadTotal})</Link>}
-    </div>
+    </header>
   );
 }
 

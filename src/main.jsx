@@ -4,6 +4,11 @@ import { GoogleOAuthProvider } from '@react-oauth/google'
 import './index.css'
 import App from './App.jsx'
 
+import '@fontsource/inter/400.css';
+import '@fontsource/inter/600.css';
+import '@fontsource/oswald/500.css';
+import '@fontsource/oswald/700.css';
+
 import 'bootstrap/dist/css/bootstrap.min.css';
 
 

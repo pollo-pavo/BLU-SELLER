@@ -94,3 +94,31 @@
 .carrito-total{
   color: white;
 }
+
+/* Cajas de login, registro, contacto: que no midan 700px fijos */
+.caja {
+  width: 100%;
+  max-width: 700px;
+  box-sizing: border-box;
+}
+
+@media (max-width: 768px) {
+  .header-general {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    padding: 8px 5%;
+  }
+  .header-buscador {
+    order: 3;
+    width: 100%;
+  }
+  .header-buscador input {
+    flex: 1;
+    min-width: 0;
+  }
+  .header-marca h1 {
+    font-size: 24px;
+    margin: 8px 0;
+  }
+}

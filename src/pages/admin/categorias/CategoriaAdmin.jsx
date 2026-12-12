@@ -44,7 +44,7 @@ function CategoriaAdmin() {
               <td>{c.nombre}</td>
               <td>
                 <Link to={`/admin/categorias/${c.id}/editar`}>Editar</Link>{' '}
-                <button type="button" onClick={() => eliminar(c)}>Eliminar</button>
+                <button type="button" className="btn-peligro" onClick={() => eliminar(p)}>Eliminar</button>
               </td>
             </tr>
           ))}

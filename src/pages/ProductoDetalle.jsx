@@ -68,48 +68,56 @@ function ProductoDetalle() {
         </div>
 
         <div className="detalle-principal">
-          <div className="detalle-galeria">
-            <div className="detalle-imagen">
-              {producto.imagen && <img src={producto.imagen} alt={producto.nombre} />}
-            </div>
-            <div className="detalle-miniaturas">
-              <div className="detalle-miniatura"></div>
-              <div className="detalle-miniatura"></div>
-              <div className="detalle-miniatura"></div>
-            </div>
-          </div>
+  <div className="detalle-galeria">
+    <div className="detalle-imagen">
+      {producto.imagen && <img src={producto.imagen} alt={producto.nombre} />}
+    </div>
+  </div>
 
-          <div className="detalle-info">
-            <div className="detalle-encabezado">
-              <h2 className='texto-pagina'>{producto.nombre}</h2>
-              <span className="detalle-precio">
-                {producto.precio_oferta !== null ? (
-                  <>
-                    <s className="detalle-precio-antes">${Number(producto.precio)}</s>
-                    ${Number(producto.precio_oferta)}
-                  </>
-                ) : (
-                  <>${Number(producto.precio)}</>
-                )}
-              </span>
-            </div>
+  <div className="detalle-info">
+    {producto.categoria && (
+      <span className="detalle-categoria">{producto.categoria}</span>
+    )}
+    <h2 className="detalle-titulo">{producto.nombre}</h2>
 
-            <p className="detalle-descripcion">{producto.descripcion}</p>
+    <div className="detalle-precio">
+      {producto.precio_oferta !== null ? (
+        <>
+          <span className="detalle-etiqueta-oferta">Oferta</span>
+          <s className="detalle-precio-antes">
+            ${Number(producto.precio).toLocaleString('es-CL')}
+          </s>
+          <span className="detalle-precio-actual">
+            ${Number(producto.precio_oferta).toLocaleString('es-CL')}
+          </span>
+        </>
+      ) : (
+        <span className="detalle-precio-actual">
+          ${Number(producto.precio).toLocaleString('es-CL')}
+        </span>
+      )}
+    </div>
 
-            <Form.Group controlId="cantidad" className="detalle-cantidad">
-              <Form.Label className='texto-pagina'>Cantidad</Form.Label>
-              <Form.Select value={cantidad} onChange={(e) => setCantidad(Number(e.target.value))}>
-                <option>1</option>
-                <option>2</option>
-                <option>3</option>
-                <option>4</option>
-                <option>5</option>
-              </Form.Select>
-            </Form.Group>
+    <p className="detalle-descripcion">{producto.descripcion}</p>
 
-            <Button variant="primary" className="detalle-boton" onClick={() => agregar(producto, cantidad)}>Añadir al carrito</Button>
-          </div>
-        </div>
+    <div className="detalle-compra">
+      <Form.Group controlId="cantidad" className="detalle-cantidad">
+        <Form.Label className="detalle-etiqueta">Cantidad</Form.Label>
+        <Form.Select value={cantidad} onChange={(e) => setCantidad(Number(e.target.value))}>
+          <option>1</option>
+          <option>2</option>
+          <option>3</option>
+          <option>4</option>
+          <option>5</option>
+        </Form.Select>
+      </Form.Group>
+
+      <Button variant="primary" className="detalle-boton" onClick={() => agregar(producto, cantidad)}>
+        Añadir al carrito
+      </Button>
+    </div>
+  </div>
+</div>
 
         <div className="detalle-relacionados">
           <h5 className='texto-pagina'>Productos relacionados</h5>

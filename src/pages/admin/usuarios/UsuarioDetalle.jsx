@@ -33,7 +33,7 @@ function UsuarioDetalle() {
         <dt>Creado el</dt><dd>{new Date(u.fecha_creacion).toLocaleDateString('es-CL')}</dd>
       </dl>
       <Link to={`/admin/usuarios/${u.id}/editar`} className="usuario-detalle-boton">Editar</Link>{' '}
-      <Link to={`/admin/usuarios/${u.id}/historial`}>Historial de compras</Link>{' '}
+      <Link to={`/admin/usuarios/${u.id}/historial`} className="usuario-detalle-boton">Historial de compras</Link>
       <Link to="/admin/usuarios">Volver</Link>
     </div>
   );
