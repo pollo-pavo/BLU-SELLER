@@ -63,9 +63,10 @@ function registro() {
 
       <div className="contenedor">
 
-        <div className="caja">
+        <div className="caja caja-tarjeta">
           
           <h1>Registro de usuario</h1>
+          <p className="tarjeta-subtitulo">Crea tu cuenta para comprar en Blu-Seller</p>
         
           <Form onSubmit={enviar}>
             <Form.Group className="mb-3" controlId="run">

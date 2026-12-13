@@ -1,3 +1,70 @@
-#contenido {
-  height: 200px;
+/* ===== Tarjeta de contacto ===== */
+.caja.caja-contacto {
+  width: 100%;
+  max-width: 600px;
+  box-sizing: border-box;
+  padding: 32px;
+  background: #0f2a4a;
+  border: 1px solid #1c3558;
+  border-radius: 14px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+  color: #ffffff;
+}
+
+.caja-contacto h1 {
+  margin: 0 0 8px;
+  color: #ffffff;
+  font-family: var(--heading);
+  font-size: 1.9rem;
+  letter-spacing: 0.04em;
+  text-align: center;
+}
+.caja-contacto h1::after {
+  content: "";
+  display: block;
+  width: 60px;
+  height: 3px;
+  margin: 10px auto 0;
+  background: #6ea8ff;
+  border-radius: 2px;
+}
+
+.contacto-subtitulo {
+  margin: 14px 0 24px;
+  color: #cfd8e6;
+  font-size: 0.95rem;
+  text-align: center;
+}
+
+/* Etiquetas y campos */
+.caja-contacto .form-label {
+  color: #ffffff;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+.caja-contacto .form-control {
+  padding: 10px 14px;
+  border: 1px solid #c5cfdd;
+  border-radius: 8px;
+}
+.caja-contacto .form-control:focus {
+  border-color: #6ea8ff;
+  box-shadow: 0 0 0 3px rgba(110, 168, 255, 0.3);
+}
+
+/* Botón de enviar */
+.caja-contacto .contacto-boton {
+  display: block;
+  width: 100%;
+  margin-top: 8px;
+  padding: 12px;
+  border-radius: 10px;
+  font-family: var(--heading);
+  font-size: 1.05rem;
+  letter-spacing: 0.08em;
+}
+
+@media (max-width: 576px) {
+  .caja.caja-contacto { padding: 20px; }
 }

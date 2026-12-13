@@ -122,3 +122,109 @@
     margin: 8px 0;
   }
 }
+
+/* ===== Tarjeta de formularios (login, registro, contacto) ===== */
+.caja.caja-tarjeta {
+  width: 100%;
+  max-width: 560px;
+  box-sizing: border-box;
+  padding: 32px;
+  background: #0f2a4a;
+  border: 1px solid #1c3558;
+  border-radius: 14px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+  color: #ffffff;
+}
+
+.caja-tarjeta h1 {
+  margin: 0 0 8px;
+  color: #ffffff;
+  font-family: var(--heading);
+  font-size: 1.9rem;
+  letter-spacing: 0.04em;
+  text-align: center;
+}
+.caja-tarjeta h1::after {
+  content: "";
+  display: block;
+  width: 60px;
+  height: 3px;
+  margin: 10px auto 0;
+  background: #6ea8ff;
+  border-radius: 2px;
+}
+
+.tarjeta-subtitulo {
+  margin: 14px 0 24px;
+  color: #cfd8e6;
+  font-size: 0.95rem;
+  text-align: center;
+}
+
+/* Etiquetas y campos */
+.caja-tarjeta .form-label {
+  color: #ffffff;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+.caja-tarjeta .form-control,
+.caja-tarjeta .form-select {
+  padding: 10px 14px;
+  border: 1px solid #c5cfdd;
+  border-radius: 8px;
+}
+.caja-tarjeta .form-control:focus,
+.caja-tarjeta .form-select:focus {
+  border-color: #6ea8ff;
+  box-shadow: 0 0 0 3px rgba(110, 168, 255, 0.3);
+}
+
+/* Botón principal de la tarjeta */
+.caja-tarjeta .btn-primary {
+  display: block;
+  width: 100%;
+  margin-top: 8px;
+  padding: 12px;
+  border-radius: 10px;
+  font-family: var(--heading);
+  font-size: 1.05rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* Mensaje de error */
+.caja-tarjeta .alert {
+  border-radius: 8px;
+  font-size: 0.9rem;
+}
+
+/* Enlace "¿No tienes una cuenta?" */
+.caja-tarjeta .registro-link a {
+  color: #6ea8ff;
+  text-decoration: none;
+}
+.caja-tarjeta .registro-link a:hover {
+  text-decoration: underline;
+}
+
+/* Separador "o" antes del botón de Google */
+.auth-separador {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 20px 0 14px;
+  color: #8a96a8;
+  font-size: 0.85rem;
+}
+.auth-separador::before,
+.auth-separador::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: #1c3558;
+}
+
+@media (max-width: 576px) {
+  .caja.caja-tarjeta { padding: 20px; }
+}

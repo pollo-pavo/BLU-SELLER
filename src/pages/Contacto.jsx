@@ -37,9 +37,12 @@ function Contacto() {
 
 
       <div className="contenedor">
-        <div className='caja'>
+        <div className="caja caja-contacto">
 
           <h1>Formulario de contacto</h1>
+          <p className="contacto-subtitulo">
+            ¿Tienes dudas sobre un producto o un pedido? Escríbenos y te responderemos pronto.
+          </p>
 
           <Form onSubmit={enviar}>
 
@@ -58,13 +61,12 @@ function Contacto() {
               <Form.Control as="textarea" rows={10} placeholder="Escriba su mensaje aquí..." required maxLength={500} />
             </Form.Group>
 
-            <Button variant="primary" type="submit" className='mt-3'>
+            <Button variant="primary" type="submit" className="contacto-boton">
               ENVIAR
             </Button>
-
           </Form>
 
-          </div>
+        </div>
       </div>
 
 

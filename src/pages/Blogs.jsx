@@ -19,11 +19,11 @@ function Blogs() {
     <>
       <HeaderGeneral />
 
-      <div className="fondo-pagina">
+      <div className="fondo-pagina blogs">
         <h2 className="titulo-pagina">NOTICIAS IMPORTANTES</h2>
 
         {casos.map((c) => (
-          <div className="blog-card" key={c.id}>
+          <article className="blog-card" key={c.id}>
             <div className="blog-info">
               <h3>{c.titulo}</h3>
               <p>{c.descripcion}</p>
@@ -32,7 +32,7 @@ function Blogs() {
             <div className="blog-imagen">
               {c.imagen_portada && <img src={c.imagen_portada} alt={c.titulo} loading="lazy" referrerPolicy="no-referrer" />}
             </div>
-          </div>
+          </article>
         ))}
       </div>
     </>

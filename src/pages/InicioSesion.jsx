@@ -54,9 +54,10 @@ function InicioSesion() {
 
       <div className="contenedor">
 
-        <div className="caja">
+        <div className="caja caja-tarjeta">
           
-          <h1>Inicio de Sesión</h1>
+           <h1>Inicio de Sesión</h1>
+          <p className="tarjeta-subtitulo">Ingresa a tu cuenta para continuar</p>
 
           {error && <Alert variant="danger">{error}</Alert>}
         
@@ -96,7 +97,9 @@ function InicioSesion() {
             </div>
           </Form>
 
-          <div className="d-flex justify-content-center mt-3">
+          <div className="auth-separador">o</div>
+
+          <div className="d-flex justify-content-center">
             <GoogleLogin
               onSuccess={entrarConGoogle}
               onError={() => setError('No se pudo iniciar sesión con Google')}
