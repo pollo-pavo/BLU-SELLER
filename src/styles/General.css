@@ -228,3 +228,8 @@
 @media (max-width: 576px) {
   .caja.caja-tarjeta { padding: 20px; }
 }
+
+.header-logo {
+  height: 48px;
+  width: auto;
+}

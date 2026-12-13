@@ -60,8 +60,8 @@ describe('ProductoDetalle', () => {
     expect(obtenerProducto).toHaveBeenCalledWith('3');
     expect(screen.getByText('Mouse con sensor óptico de alta precisión.')).toBeInTheDocument();
 
-    expect(screen.getByText('$25990')).toBeInTheDocument();
-    expect(screen.getByText('$19990')).toBeInTheDocument();
+    expect(screen.getByText('$25.990')).toBeInTheDocument();
+    expect(screen.getByText('$19.990')).toBeInTheDocument();
 
     expect(screen.getByRole('link', { name: 'Home' })).toHaveAttribute('href', '/');
     expect(screen.getByRole('link', { name: 'Mouses' })).toHaveAttribute('href', '/categorias/2');

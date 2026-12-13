@@ -17,6 +17,7 @@ vi.mock('../../../context/AuthContext', () => ({
   useAuth: vi.fn(),
 }));
 
+
 describe('LayoutAdmin', () => {
   it('muestra el menú con la sección activa, el contenido de la ruta y cierra la sesión', async () => {
     const user = userEvent.setup();

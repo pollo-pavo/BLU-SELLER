@@ -19,6 +19,7 @@ function HeaderGeneral({ carrito = true }) {
   return (
     <header className="header-general">
       <div className="header-marca">
+         <img src="/logo.svg" alt="Blu-Seller" className="header-logo" />
         <h1>BLU-SELLER</h1>
       </div>
 

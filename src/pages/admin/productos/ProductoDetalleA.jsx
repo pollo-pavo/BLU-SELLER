@@ -53,7 +53,7 @@ function ProductoDetalleA() {
       {esAdmin && (
         <>
           <Link to={`/admin/productos/${producto.id}/editar`} className="producto-detalle-admin-boton">Editar</Link>{' '}
-          <button type="button" className="btn-peligro" onClick={() => eliminar(p)}>Eliminar</button>{' '}
+          <button type="button" className="btn-peligro" onClick={() => eliminar(producto)}>Eliminar</button>{' '}
         </>
       )}
       <Link to="/admin/productos">Volver</Link>
