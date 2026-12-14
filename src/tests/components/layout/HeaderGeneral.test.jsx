@@ -27,7 +27,7 @@ describe('HeaderGeneral', () => {
       </MemoryRouter>
     );
 
-    expect(screen.getByRole('img', { name: 'Blu-Seller' })).toHaveAttribute('src', '/logo.svg');
+    expect(screen.getByRole('img', { name: 'Blu-Seller' })).toHaveAttribute('src', '/logo.png');
     expect(screen.getByRole('img', { name: 'Blu-Seller' })).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'BLU-SELLER' })).toBeInTheDocument();
 

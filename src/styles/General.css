@@ -233,3 +233,8 @@
   height: 48px;
   width: auto;
 }
+
+h1 a {
+  text-decoration: none;
+  color: inherit;
+}
